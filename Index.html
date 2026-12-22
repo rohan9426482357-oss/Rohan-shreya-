@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Shreya Dii 😂❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffb6c1,#c9b6ff,#a5e8ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow-x: hidden;
+}
+
+.container {
+  background: white;
+  max-width: 430px;
+  width: 100%;
+  padding: 28px 22px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 15px 40px #0002;
+  position: relative;
+  z-index: 2;
+}
+
+.emoji {
+  font-size: 65px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+h1 { color: #ff5685; }
+
+p {
+  color: #555;
+  line-height: 1.8;
+}
+
+button {
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  background: #ff5685;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 4px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:active { transform: scale(.94); }
+
+.secondary { background: #8d70db; }
+
+#message, #joke {
+  display: none;
+  background: #fff0f5;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 18px;
+  text-align: left;
+  line-height: 1.9;
+  color: #444;
+}
+
+#joke {
+  background: #f1efff;
+  color: #7657c5;
+  font-weight: bold;
+  text-align: center;
+}
+
+#final {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff0f5;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #999;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 4s linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="emoji">📢😂</div>
+
+  <h1>ATTENTION SHREYA DII!</h1>
+
+  <p>
+    An important investigation has started... 🕵️
+    <br><br>
+    Subject: Your disappearance from my chat list!
+  </p>
+
+  <button id="startBtn" onclick="start()">
+    Dii, Press Here! 😂
+  </button>
+
+  <div id="message"></div>
+
+  <div id="joke"></div>
+
+  <button id="jokeBtn" class="secondary"
+  style="display:none" onclick="nextJoke()">
+    Another Joke 🤣
+  </button>
+
+  <button id="finalBtn"
+  style="display:none" onclick="finalMessage()">
+    One Last Thing ❤️
+  </button>
+
+  <div id="final">
+    <div style="font-size:45px">🥹❤️</div>
+
+    <h2 style="color:#ff5685">
+      A Small Message
+    </h2>
+
+    <p>
+      Jokes apart, Dii...
+      <br><br>
+
+      It's been a long time since we talked.
+      I didn't know how to start a conversation,
+      so I made this little website instead. 😂
+      <br><br>
+
+      I hope you're doing well.
+      I just wanted to say hello and catch up.
+      <br><br>
+
+      No matter how long we go without talking,
+      you're still my Shreya Dii! ❤️
+      <br><br>
+
+      Take care and keep smiling! 😊
+
+      <br><br>
+      Your annoying but loving brother,
+      <br>
+      <b>ROHAN 😎</b>
+    </p>
+  </div>
+
+  <div class="footer">
+    Made with 100% brother energy 😂❤️
+  </div>
+
+</div>
+
+<script>
+
+const messageText = [
+  "Hello Shreya Dii! 😂",
+  "",
+  "BREAKING NEWS 🚨",
+  "Your little brother has finally remembered that he has a Dii!",
+  "",
+  "Last conversation status: Missing for a long time. 🕵️",
+  "",
+  "Don't worry, this is not a complaint.",
+  "I'm just here to disturb you professionally. 😎",
+  "",
+  "I wanted to message you...",
+  "But my brain was showing a loading screen! 😂",
+  "",
+  "So I made a whole website instead.",
+  "My creativity has no limits! 🤣"
+].join("\n");
+
+let index = 0;
+let typingTimer;
+
+function start() {
+  document.getElementById("startBtn").style.display = "none";
+
+  const box = document.getElementById("message");
+  box.style.display = "block";
+  box.innerHTML = "";
+
+  index = 0;
+  typeWriter();
+}
+
+function typeWriter() {
+  const box = document.getElementById("message");
+
+  if (index < messageText.length) {
+    const char = messageText.charAt(index);
+
+    if (char === "\n") {
+      box.innerHTML += "<br>";
+    } else {
+      box.appendChild(document.createTextNode(char));
+    }
+
+    index++;
+    typingTimer = setTimeout(typeWriter, 35);
+  } else {
+    document.getElementById("jokeBtn").style.display = "inline-block";
+    document.getElementById("finalBtn").style.display = "inline-block";
+    nextJoke();
+  }
+}
+
+const jokes = [
+  "Dii's reply speed: Faster than a rocket? Still under investigation. 😂",
+  "Brother's salary: ₹0. Brother's demands: Unlimited snacks. 🤣",
+  "Warning: This brother may randomly appear in your notifications! 🚨",
+  "Dii, are you busy or have you joined a secret mission? 🕵️",
+  "Rohan has officially run out of excuses to start a conversation! 😂",
+  "Official report: One Dii, one annoying brother, unlimited comedy! 😎"
+];
+
+let jokeIndex = 0;
+
+function nextJoke() {
+  const box = document.getElementById("joke");
+  box.style.display = "block";
+  box.innerText = jokes[jokeIndex % jokes.length];
+
+  jokeIndex++;
+}
+
+function finalMessage() {
+  document.getElementById("final").style.display = "block";
+  document.getElementById("finalBtn").style.display = "none";
+
+  document.getElementById("final").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  createHearts();
+}
+
+function createHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerText = ["❤️","😂","💖","✨","🥹"][i % 5];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
